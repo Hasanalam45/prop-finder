@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    /* "@/..." maps to src/ */
+    "paths": { "@/*": ["src/*"] }
+  }
+}

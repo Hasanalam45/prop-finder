@@ -1,0 +1,191 @@
+{
+  "name": "prop-finder",
+  "displayName": "Prop Finder",
+  "description": "See every usage of a React component across your workspace, with the exact props passed at each call site.",
+  "version": "1.0.0",
+  "publisher": "PLACEHOLDER-PUBLISHER",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1B1F2A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PLACEHOLDER-USERNAME/prop-finder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PLACEHOLDER-USERNAME/prop-finder/issues"
+  },
+  "homepage": "https://github.com/PLACEHOLDER-USERNAME/prop-finder#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "react",
+    "jsx",
+    "tsx",
+    "props",
+    "component usages",
+    "find references",
+    "design system",
+    "refactoring",
+    "typescript",
+    "prop values"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Prop Finder reads workspace files from disk."
+    },
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "propFinder.findUsages",
+        "title": "Find Component Usages",
+        "category": "Prop Finder",
+        "icon": "$(search)"
+      },
+      {
+        "command": "propFinder.refresh",
+        "title": "Refresh",
+        "category": "Prop Finder",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "propFinder.clear",
+        "title": "Clear Results",
+        "category": "Prop Finder",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "propFinder.openLocation",
+        "title": "Open Usage",
+        "category": "Prop Finder"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "propFinder.findUsages",
+          "when": "editorLangId =~ /^(javascript|javascriptreact|typescript|typescriptreact)$/",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "propFinder.findUsages",
+          "when": "editorLangId =~ /^(javascript|javascriptreact|typescript|typescriptreact)$/"
+        },
+        {
+          "command": "propFinder.openLocation",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "propFinder.refresh",
+          "when": "view == propFinder.usages",
+          "group": "navigation@1"
+        },
+        {
+          "command": "propFinder.clear",
+          "when": "view == propFinder.usages",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "propFinder.findUsages",
+        "key": "shift+alt+u",
+        "mac": "cmd+alt+u",
+        "when": "editorTextFocus && editorLangId =~ /^(javascript|javascriptreact|typescript|typescriptreact)$/"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "propFinder",
+          "title": "Prop Finder",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "propFinder": [
+        {
+          "id": "propFinder.usages",
+          "name": "Usages"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "propFinder.usages",
+        "contents": "Put your cursor on a JSX component name (e.g. <Button>) or its declaration, then run **Find Component Usages** from the right-click menu.\n[Find Component Usages](command:propFinder.findUsages)"
+      }
+    ],
+    "configuration": {
+      "title": "Prop Finder",
+      "properties": {
+        "propFinder.include": {
+          "type": "string",
+          "default": "**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
+          "description": "Glob of files to scan for component usages.",
+          "order": 1
+        },
+        "propFinder.exclude": {
+          "type": "string",
+          "default": "**/{node_modules,dist,build,out,.next,.nuxt,.turbo,.cache,coverage,.git}/**",
+          "description": "Glob of files and folders to skip.",
+          "order": 2
+        },
+        "propFinder.maxFileSizeKB": {
+          "type": "number",
+          "default": 512,
+          "description": "Files larger than this are skipped (minified bundles, generated code).",
+          "order": 3
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "compile": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "vsce package --no-dependencies",
+    "publish": "node scripts/check-release.mjs && vsce publish --no-dependencies",
+    "check-release": "node scripts/check-release.mjs",
+    "icon": "node scripts/make-icon.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.26.3",
+    "@babel/traverse": "^7.26.4",
+    "@babel/types": "^7.26.3"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.20.6",
+    "@types/node": "^20.17.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "sharp": "^0.35.4",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

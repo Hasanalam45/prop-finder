@@ -1,0 +1,50 @@
+{
+  "_comment": "Pro-only contributions removed for the free launch. Merge back into package.json \"contributes\" when PRO_LAUNCHED is true (see src/launch.ts).",
+  "commands": [
+    {
+      "command": "propFinder.enterLicense",
+      "title": "Enter Pro License Key",
+      "category": "Prop Finder",
+      "icon": "$(key)"
+    }
+  ],
+  "menus": {
+    "view/title": [
+      {
+        "command": "propFinder.enterLicense",
+        "when": "view == propFinder.propSummary && !propFinder.isPro",
+        "group": "navigation@3"
+      }
+    ]
+  },
+  "views": {
+    "propFinder": [
+      {
+        "id": "propFinder.propSummary",
+        "name": "Prop Values (Pro)"
+      }
+    ]
+  },
+  "viewsWelcome": [
+    {
+      "view": "propFinder.propSummary",
+      "when": "!propFinder.isPro",
+      "contents": "See every distinct value passed to each prop across the codebase, e.g. variant: \"primary\" ×8, \"ghost\" ×3.\nThis view is part of Prop Finder Pro, which also removes the 50-file limit.\n[Enter License Key](command:propFinder.enterLicense)"
+    },
+    {
+      "view": "propFinder.propSummary",
+      "when": "propFinder.isPro",
+      "contents": "Run **Find Component Usages** to see every distinct value passed to each prop of that component."
+    }
+  ],
+  "configuration": {
+    "properties": {
+      "propFinder.licenseKey": {
+        "type": "string",
+        "default": "",
+        "markdownDescription": "Prop Finder Pro license key from your Gumroad receipt. Unlocks unlimited workspace size and the **Prop Values** summary view.",
+        "order": 0
+      }
+    }
+  }
+}

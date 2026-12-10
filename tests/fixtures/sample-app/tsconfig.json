@@ -1,0 +1,7 @@
+{
+  // Path aliases are resolved by Prop Finder, including through "extends".
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+  },
+}

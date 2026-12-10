@@ -1,0 +1,17 @@
+# Only dist/extension.js, icon.png, media/activity-icon.svg, package.json,
+# README.md, CHANGELOG.md and LICENSE ship in the .vsix.
+.vscode/**
+.vscode-test/**
+src/**
+tests/**
+scripts/**
+node_modules/**
+coverage/**
+**/*.map
+**/*.ts
+*.vsix
+tsconfig.json
+esbuild.mjs
+vitest.config.ts
+.gitignore
+QA-REPORT.md
